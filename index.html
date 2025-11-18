@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIKS JERSEY - Boutique Futuriste</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: #0d0d0d;
+            color: #fff;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(90deg, #00ffff, #ff00ff);
+            box-shadow: 0 0 20px #00ffff;
+        }
+
+        header h1 {
+            font-size: 3em;
+            text-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff;
+        }
+
+        /* Container et produits */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #111;
+            border: 2px solid #00ffff;
+            border-radius: 15px;
+            overflow: hidden;
+            width: 260px;
+            text-align: center;
+            box-shadow: 0 0 15px #00ffff;
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+
+        .product-card:hover {
+            transform: scale(1.08) rotate(-1deg);
+            box-shadow: 0 0 30px #ff00ff, 0 0 40px #00ffff;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            transition: transform 0.5s, filter 0.5s;
+            border-bottom: 2px solid #00ffff;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.1) rotate(1deg);
+            filter: brightness(1.2);
+        }
+
+        .product-card h3 {
+            margin: 15px 0 5px;
+            font-size: 1.4em;
+            color: #ff00ff;
+            text-shadow: 0 0 5px #ff00ff;
+        }
+
+        .product-card p {
+            margin: 5px 0 20px;
+            font-size: 1.2em;
+            color: #00ffff;
+            text-shadow: 0 0 5px #00ffff;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 2px solid #00ffff;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #25D366;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 10px #25D366;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #1ebe57;
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #25D366;
+        }
+
+        .whatsapp-btn img {
+            width: 28px;
+            height: 28px;
+        }
+
+        @media (max-width: 768px) {
+            .products {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .product-card {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>KIKS JERSEY</h1>
+    </header>
+
+    <div class="container">
+        <h2 style="text-align:center; color:#00ffff; margin-bottom:40px; text-shadow:0 0 10px #00ffff;">Nos Maillots
+        </h2>
+        <div class="products" id="products-container"></div>
+    </div>
+
+    <footer>
+        <p>Contactez-nous directement sur WhatsApp :</p>
+        <a class="whatsapp-btn" href="https://wa.me/2250171450036" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"> WhatsApp
+        </a>
+        <p style="margin-top: 15px;">&copy; 2025 KIKS JERSEY</p>
+    </footer>
+
+    <script>
+        const products = [
+            { name: "Real Madrid 24/25", price: 8000, img: "I1.webp" },
+            { name: "FC Barcelona 24/25", price: 8000, img: "I2.jpg" },
+            { name: "Tottenham 25/26", price: 8000, img: "I3.jpg" },
+            { name: "Arsenal 24/25", price: 8000, img: "I4.jpg" },
+            { name: "Manchester City 25/26", price: 8000, img: "I5.jpg" },
+            { name: "Liverpool 24/25", price: 8000, img: "I6.jpg" }
+        ];
+
+        const container = document.getElementById('products-container');
+
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+        <a href="https://wa.me/2250171450036?text=Je+veux+acheter+le+${encodeURIComponent(product.name)}" target="_blank" style="text-decoration:none; color:inherit;">
+          <img src="${product.img}" alt="${product.name}">
+          <h3>${product.name}</h3>
+          <p>${product.price} FCFA</p>
+        </a>
+      `;
+            container.appendChild(card);
+        });
+    </script>
+
+</body>
+
+</html>
